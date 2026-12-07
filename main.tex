@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Hs}{\mathcal{H}}
+
+\title[FA-1f relaxation at every density]{Exponential local relaxation of the one-dimensional Fredrickson--Andersen model at every density}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+In the one-spin facilitated Fredrickson--Andersen model on $\Z$ with equilibrium infection density $q\in(0,1)$, we show that the process seen in a fixed finite window converges to equilibrium exponentially fast, up to the probability that no infection starts within distance $v_0t$ of the origin. Hence both conjectures of Martinelli, Shapira and Toninelli hold at every density: the process converges from every initial law that has an infection almost surely, and exponentially fast when the distance from the origin to the nearest infection has an exponential tail. They had been claimed for $q>1/3$ in the author's preprints. The new ingredient is an entropy production argument for the process seen from the rightmost infection of a front advancing into a healthy half-line: every stationary law of this process has mean speed at least an explicit $L_q>0$, of order $q^2$ as $q\downarrow0$. This gives a drift towards the nearest infection, uniform in the configuration, and the rest follows the block argument of Blondel, Cancrini, Martinelli, Roberto and Toninelli.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Configurations are $\eta\in\{0,1\}^\Z$, and $\eta_x=1$ means that $x$ is \emph{infected}. For $q\in(0,1)$ put $p=1-q$, and let $\pi$ be the Bernoulli product measure in which each site is infected with probability $q$. The one-spin facilitated Fredrickson--Andersen model (FA-1f)~\cite{FA84} resamples each site from $\pi$ at rate one, but only while at least one of its two neighbours is infected. The measure $\pi$ is reversible. For an initial law $\nu$ we write $\E_\nu f(\eta_t)$ for the mean of $f$ at time $t$. For a site $x$ let $d_x(\eta)$ be the distance from $x$ to the nearest infection, with $d_x=\infty$ if there is none, and put $D_0=d_0(\eta_0)$. Martinelli, Shapira and Toninelli~\cite[Section~1.1]{MST25} state two conjectures.
+
+\begin{conjecture}\label{conj:1}
+If $\nu(D_0<\infty)=1$, then $\E_\nu f(\eta_t)\to\pi(f)$ for every local $f$.
+\end{conjecture}
+
+\begin{conjecture}\label{conj:2}
+If $\nu(D_0>\ell)=O(e^{-\kappa\ell})$ for some $\kappa>0$, then for every local $f$ the convergence $\E_\nu f(\eta_t)\to\pi(f)$ is exponentially fast.
+\end{conjecture}
+
+The configuration with no infection is frozen. The model is not attractive and its constraint is degenerate, so neither monotone couplings nor the positive spectral gap of FA-1f~\cite{CMRT08,CMRT09} give convergence from laws singular with respect to $\pi$. For $q>1/2$, Blondel, Cancrini, Martinelli, Roberto and Toninelli proved exponential convergence under a uniform exponential moment of $d_x$~\cite[Theorem~2.1]{BCMRT13}. Mountford and Valle~\cite{MV19} treated a single infection, and laws as in Conjecture~\ref{conj:2}, for $q$ close to one; Mar\^ech\'e~\cite{Mar20} and Hartarsky and F.~Toninelli~\cite{HT24} proved convergence results out of equilibrium for $q$ above a threshold, the latter for all kinetically constrained models at $q$ close to one. At every $q$, Martinelli, Shapira and Toninelli~\cite[Theorem~6.2]{MST25} showed that from finitely many infections the infected region spreads linearly; Theorem~\ref{thm:speed} below complements this for a front with an arbitrary rear, giving a quantitative lower bound on the speed of every stationary rear law. Blondel, Deshayes and Toninelli~\cite{BDT19} studied the front of FA-1f and proved a law of large numbers and a central limit theorem for it above a density threshold, and Ertul~\cite{Ert21} proved cutoff on a finite interval for $q$ above a threshold. Cancrini, Martinelli, Schonmann and Toninelli~\cite{CMST10} proved exponential convergence at every $q$ when the local densities of $\nu$ with respect to $\pi$ grow slowly enough. In two earlier preprints, not refereed, the author gave proofs of both conjectures for $q>1/2$~\cite{Shm26} and for $q>1/3$~\cite{Shm26b}; in the published literature they are open below the high-density thresholds, as recorded in the survey of Martinelli~\cite[Conjecture~2.11]{Mar26ICM}, which states them for FA-1f on $\Z^d$. We prove them for every $q$.
+
+\begin{theorem}\label{thm:relax}
+Let $q\in(0,1)$ and let $f$ be a bounded local function. There are $v_0,c,C>0$, depending only on $q$ and the support of $f$, such that for every initial law $\nu$ and every $T\ge0$,
+\[
+\bigl|\E_\nu f(\eta_T)-\pi(f)\bigr|\le C\|f\|_\infty\bigl\{e^{-cT}+\nu(D_0>v_0T)\bigr\}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:conj}
+Conjectures~\ref{conj:1} and~\ref{conj:2} hold for every $q\in(0,1)$. In particular, from a single infection the process converges to $\pi$ exponentially fast in every finite window.
+\end{corollary}
+
+\begin{proof}
+If $\nu(D_0<\infty)=1$ then $\nu(D_0>v_0T)\to0$; if $\nu(D_0>\ell)=O(e^{-\kappa\ell})$ then $\nu(D_0>v_0T)=O(e^{-\kappa v_0T})$.
+\end{proof}
+
+The earlier proofs needed $q$ large because they controlled the distance to the nearest infection by a Lyapunov function whose drift is negative only at high density. Here that drift comes from a statement about fronts. Start with an infection at $0$, the positive half-line healthy, and anything on the negative half-line, and follow the rightmost infection $X_t$. The configuration seen from $X_t$ is a Feller process on $\{0,1\}^{\mathbb N}$, whose stationary laws we call rear laws.
+
+\begin{theorem}\label{thm:speed}
+Let $a=-\log p$ and
+\[
+L_q=\Bigl(\tfrac{\sqrt{ap^2q+4q^2}-\sqrt{ap^2q}}{2}\Bigr)^2,\qquad U_q=\Bigl(\tfrac{\sqrt{ap^2q+4q^2}+\sqrt{ap^2q}}{2}\Bigr)^2 .
+\]
+For every rear law $\nu$, the mean front speed $v(\nu)=q-p\,\nu(\xi_1=1)$ lies in $[L_q,U_q]$. In particular every stationary front moves to the right with speed at least $L_q>0$, and $L_q/q^2\to(3-\sqrt5)/2$ as $q\downarrow0$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:speed} compares the relative entropy, with respect to $\pi$, of the law of the process in a large window at times $0$ and $T$. A front that does not advance cannot lower this entropy by more than $o(T)$, while the site just behind the front is always facilitated and, unless its occupation probability equals $q$, dissipates entropy at a positive rate. The idea of controlling boundary entropy flow in this way is from~\cite[Theorem~2.5]{MST25}, where it is used for stationary measures, following the entropy method of~\cite[Chapter~IV.5]{Lig05}; we need it on a finite time interval.
+
+Section~\ref{sec:entropy} proves the entropy estimates and Section~\ref{sec:speed} proves Theorem~\ref{thm:speed}. Section~\ref{sec:distance} turns the speed bound into a uniform exponential moment bound for the distance to an infection, and Section~\ref{sec:relax} proves Theorem~\ref{thm:relax}.
+
+\section{The front and the entropy of the window}\label{sec:entropy}
+
+\subsection{The front}
+Put an infection at $0$, leave $\{1,2,\dots\}$ healthy, and allow any configuration on the negative sites. Let $X_t$ be the rightmost infection and $\xi_j(t)=\eta_{X_t-j}(t)$ for $j\ge1$. The front advances by one at rate $q$ (the site $X_t+1$ is facilitated and is resampled infected) and retreats by one at rate $p\,\xi_1$ (the site $X_t$ is facilitated only by $X_t-1$). So the number of front jumps by time $t$ is dominated by a Poisson variable of mean $t$, and the rear $(\xi_j)_{j\ge1}$ is a Feller process on the compact space $\{0,1\}^{\mathbb N}$: on a bounded time interval the front moves a bounded distance with high probability, and influence from a distant discrepancy needs a chronological path of rings. Its stationary laws form a nonempty compact convex set. For such a law $\nu$, $v(\nu)=q-p\,\nu(\xi_1)$ is the mean drift of $X$, and if $\nu$ is ergodic then $\E|X_T-v(\nu)T|=o(T)$, since the compensated displacement is a martingale with second moment at most $T$ and the time average of the drift converges in $L^1$. Nonemptiness and compactness of the set of stationary laws follow from the Feller property on a compact space by the Krylov--Bogoliubov argument, and extremal stationary laws give ergodic stationary processes. Since $v(\nu)$ is linear in $\nu$ and $[L_q,U_q]$ is an interval, it suffices to prove Theorem~\ref{thm:speed} for ergodic $\nu$.
+
+\subsection{Entropy of a window}
+Fix a rear law $\nu$, start the rear from $\nu$ with $X_0=0$, and let $\lambda_t$ be the law of the configuration in fixed coordinates. Let $J_m(t)$ be the relative entropy of the restriction of $\lambda_t$ to $[-m,m]$ with respect to $\pi$, let $H_n$ be the relative entropy of the first $n$ rear bits under $\nu$ with respect to $\pi$ ($H_0=0$), and let $\Hs$ denote Shannon entropy.
+
+\begin{lemma}\label{lem:window}
+For every integer $|k|\le m$,
+\[
+\bigl|J_m(t)-\{H_{m+k}+(m-k)a-\log q\}\bigr|\le\Hs(X_t)+C_1\E|X_t-k|,
+\]
+where $C_1=\log2+|\log(p/q)|$.
+Moreover $J_m(0)=H_m+ma-\log q$ and $\Hs(X_t)=O(\log(t+2))$.
+\end{lemma}
+
+\begin{proof}
+Shift the configuration by $k-X_t$ so that its front is at $k$; its rear has law $\nu$, and the expression in braces is the relative entropy of the shifted window ($m-k$ healthy sites ahead of the front, one infection, $m+k$ rear bits). Given the unshifted window and $X_t$, the shifted window has at most $\min(2m+1,|X_t-k|)$ unknown bits, and conversely, so the Shannon entropies differ by at most $\Hs(X_t)+\E|X_t-k|\log2$. The two windows' numbers of infections differ by at most $|X_t-k|$, which bounds the difference of the cross-entropy terms. Finally $\E|X_t|\le t$, and a variable with this mean has Shannon entropy $O(\log(t+2))$.
+\end{proof}
+
+For a site $i$ strictly inside $[-m,m]$, pair the words on the window that differ only at $i$, and keep the pair if a neighbour of $i$ is infected. For a kept pair with words $w^0$ (healthy at $i$) and $w^1$ (infected at $i$) put
+\[
+\Psi\bigl(q\lambda_t(w^0),p\lambda_t(w^1)\bigr),\qquad \Psi(u,w)=(u-w)\log(u/w),
+\]
+with $\Psi(0,0)=0$ and $\Psi(u,0)=\Psi(0,u)=+\infty$ for $u>0$, so that $\Psi$ is lower semicontinuous on $[0,\infty)^2$, and let $d_{m,i}(t)$ be the sum over kept pairs. The function $\Psi$ is nonnegative, convex and $1$-homogeneous, so by the log-sum inequality $d_{m,i}$ increases with $m$; let $d_{\infty,i}$ be the limit.
+
+\begin{lemma}\label{lem:dissipation}
+For every $T>0$,
+\[
+\int_0^T\sum_{i\in\Z}d_{\infty,i}(t)\,dt\le\liminf_{m\to\infty}\{J_m(0)-J_m(T)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $t>0$ all cylinder probabilities are positive, since any word can be reached by a finite legal path on a larger interval. We integrate over $[\varepsilon,T]$ and let $\varepsilon\downarrow0$, which is allowed because Lemma~\ref{lem:window} at $k=0$ gives $|J_m(\varepsilon)-J_m(0)|\le\Hs(X_\varepsilon)+C_1\E|X_\varepsilon|\to0$ uniformly in $m$. Differentiating the finite-dimensional entropy with the forward equations, interior flips contribute $-d_{m,i}$. At an endpoint pair let $U=q\lambda_t(w^0)$, $V=p\lambda_t(w^1)$, and let $u\le U$, $v\le V$ be the actual forward and backward fluxes, which include the unobserved constraint. The pair contributes $(u-v)\log(V/U)$. For $|\log(V/U)|\le b$ its positive part is at most $b|u-v|$; if $\log(V/U)>b>1$ it is at most $U\log(V/U)\le Vbe^{-b}$, and symmetrically. Summing over the pairs at one endpoint, where $\sum(U+V)\le1$, gives at most $b\sum|u-v|+be^{-b}$. With $b=2$ each endpoint contributes a bounded amount, and since by Lemma~\ref{lem:window} at $k=0$ the change $J_m(0)-J_m(T)$ is bounded uniformly in $m$, monotone convergence gives $\int_0^T\sum_id_{\infty,i}<\infty$, hence $\int_0^Td_{\infty,\pm m}\to0$. Resolving the endpoint constraint by enlarging the window by one and using $(u-v)^2/(u+v)\le\Psi(u,v)$ and Cauchy--Schwarz, the boundary flux differences are at most $\sqrt{d_{m+1,\pm m}}$; Cauchy--Schwarz in time removes the first boundary term as $m\to\infty$ for fixed $b$, and letting $b\to\infty$ removes the second.
+\end{proof}
+
+\subsection{Dissipation behind the front}
+For a prefix length $n$ and $1\le j<n$ let $D_{n,j}$ be the paired flux dissipation of $\nu$ at rear position $j$, defined as above with words on the first $n$ rear bits; for $j=1$ the neighbour $\xi_0:=\eta_{X_t}$ is the front itself, which is infected. Grouping the laboratory flip pairs by the position of the rightmost infection and the first $n$ rear bits, and using convexity and lower semicontinuity of $\Psi$, gives for all $n$ and $t$
+\begin{equation}\label{eq:group}
+\sum_{j=1}^{n-1}D_{n,j}\le\sum_id_{\infty,i}(t).
+\end{equation}
+In detail: for fixed $m$ use the window events $\{\eta_x=1,\ \eta_{x+1}=\dots=\eta_m=0,\ (\eta_{x-1},\dots,\eta_{x-n})=w\}$, which decrease to the events $\{X_t=x,\ (\xi_1,\dots,\xi_n)=w\}$ as $m\to\infty$. For fixed $m$ the laboratory pairs at a site $i=x-j$ are disjoint for different $x$; a flip at rear position $j\ge1$ does not move $X_t$, so both words of a pair lie in the same event; and the facilitation condition is the same in the two pictures, because $\xi_0=1$ is the front and $j<n$ keeps $\xi_{j+1}$ in the word. Lower semicontinuity of $\Psi$ as $m\to\infty$, countable subadditivity over $x$ and stationarity then give~\eqref{eq:group}.
+Since $\nu$ is stationary the left side does not depend on $t$, so Lemmas~\ref{lem:window} and~\ref{lem:dissipation} with $T=1$ give a constant $K_q$, independent of $n$ and $\nu$, with $\sum_{j<n}D_{n,j}\le K_q$.
+
+\begin{lemma}\label{lem:rear}
+There is $C_2<\infty$ such that $H_m-H_r\le a(m-r)+C_2$ for all integers $0\le r\le m$ and every rear law $\nu$.
+\end{lemma}
+
+\begin{proof}
+Fix $\ell\ge2$ with $p^\ell\le1/2$ and split the rear bits after $r$ into blocks of length $\ell$ and a remainder. By the chain rule, each block contributes its relative entropy given the preceding bits, averaged over them. Splitting according to whether the block contains an infection costs at most $\max\{-\log p^\ell,-\log(1-p^\ell)\}=a\ell$. On the event that the block contains an infection, the FA-1f chain on the block with healthy exterior is finite, irreducible and reversible for the product law conditioned on that event, so the conditional relative entropy is at most a constant $C_{q,\ell}$ times its paired entropy dissipation. Indeed, write $\mu_E=f\pi_E$ for the conditional law and its density on the block; entropy is bounded by variance, the variance by the Dirichlet form through the finite spectral gap, and for a pair with $u=q\mu_E(w^0)$, $v=p\mu_E(w^1)$ the Dirichlet term is
+\[
+q\pi_E(w^0)\bigl(f(w^1)-f(w^0)\bigr)^2=\frac{(u-v)^2}{q\pi_E(w^0)}\le\|f\|_\infty\Psi(u,v),
+\]
+because $u+v\le2q\pi_E(w^0)\|f\|_\infty$ and $2(u-v)^2/(u+v)\le\Psi(u,v)$. The flips counted there are facilitated inside the block, hence legal for the full rear, and by homogeneity and the log-sum inequality their averaged contribution is at most $\sum_jD_{m+1,j}$ over the block. Summing over blocks costs at most $C_{q,\ell}K_q$ beyond $a$ per site, and the remainder at most $\ell\log(1/\min(p,q))$.
+\end{proof}
+
+\section{The speed of the front}\label{sec:speed}
+
+\begin{proof}[Proof of Theorem~\ref{thm:speed}]
+By ergodic decomposition it suffices to take $\nu$ ergodic. Let $s=\nu(\xi_1=1)$, so $v=q-ps$. The site $X_t-1$ always has the front as a neighbour, so it is always facilitated, and by convexity of $\Psi$ (group the pairs over $\xi_2,\dots,\xi_n$) its pair dissipation satisfies $D_{n,1}\ge\Psi(q(1-s),ps)$. By~\eqref{eq:group} and Lemma~\ref{lem:dissipation},
+\begin{equation}\label{eq:lower}
+\liminf_{m\to\infty}\{J_m(0)-J_m(T)\}\ge T\,\Psi(q(1-s),ps).
+\end{equation}
+
+Suppose first $v\le0$ and take $k=\lfloor vT\rfloor\le0$. By Lemma~\ref{lem:window} and Lemma~\ref{lem:rear} with $r=m+k$,
+\[
+J_m(0)-J_m(T)\le H_m-H_{m+k}+ka+\Hs(X_T)+C_1\E|X_T-k|\le C_2+o(T),
+\]
+uniformly in $m$. With~\eqref{eq:lower} this forces $\Psi(q(1-s),ps)=0$, that is $s=q$, and then $v=q-pq=q^2>0$, a contradiction. So $v>0$.
+
+Now take $k=\lfloor vT\rfloor\ge0$. Since $H_m\le H_{m+k}$ by the chain rule, Lemma~\ref{lem:window} gives $J_m(0)-J_m(T)\le avT+o(T)$, and~\eqref{eq:lower} gives $av\ge\Psi(q(1-s),ps)$. Put $u=q(1-s)$ and $w=ps=q-v$. Since $v>0$ we have $w<q$, and $u\le q$, so $u+w\le2q$; also $u-w=q-s=(v-q^2)/p$, and $\Psi(u,w)\ge2(u-w)^2/(u+w)$, so
+\[
+av\ge\frac{(v-q^2)^2}{p^2q}.
+\]
+Writing $v=x^2$, this says $|x^2-q^2|\le x\sqrt{ap^2q}$, whose solutions are exactly $\sqrt{L_q}\le x\le\sqrt{U_q}$. As $q\downarrow0$, $a\sim q$ and $ap^2q\sim q^2$, which gives the limit of $L_q/q^2$.
+\end{proof}
+
+\section{Distance to the nearest infection}\label{sec:distance}
+
+\begin{proposition}\label{prop:distance}
+There are $\theta,\gamma,C>0$ such that for every site $x$ and every configuration $\eta$ with an infection, on $\Z$ or on a cycle of length at least a constant,
+\[
+\E_\eta e^{\theta d_x(t)}\le C+Ce^{-\gamma t+\theta d_x(0)}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Uniform drift of a front.} Let the front start at $0$ with the positive half-line healthy and any rear state $\xi$. We claim that for some $h=h(q)$, $\inf_\xi\E_\xi X_h\ge hL_q/2$. Otherwise there are $h_j\to\infty$ and rear states $\xi^j$ with $\E_{\xi^j}X_{h_j}<h_jL_q/2$. Since $\E_\xi X_h=\int_0^h\E_\xi(q-p\,\xi_1(t))\,dt$, this says that the expected occupation measures $\mu_j$ of the rear on $[0,h_j]$ give $q-p\,\mu_j(\xi_1)<L_q/2$. Any weak limit of $\mu_j$ is invariant (shifting the time window by a fixed $u$ changes the occupation integral by at most $2u\|g\|_\infty/h_j$, and the rear is Feller), and $\xi_1$ is continuous, so the limit is a rear law with speed at most $L_q/2$, contradicting Theorem~\ref{thm:speed}. The jump count of $X$ is dominated by a Poisson variable, so $\E X_h^2e^{|X_h|}$ is bounded uniformly in $\xi$, and Taylor's formula gives $\theta\in(0,1]$ and $\delta>0$ with $\sup_\xi\E_\xi e^{-\theta X_h}\le1-\delta$.
+
+\emph{Coupling.} Let $d_x(0)=D$ be large. Choose a nearest infection and orient the line from it towards $x$. Couple the process with a front started at that infection, with the actual configuration copied on the ball of radius $\lfloor D/2\rfloor$ around it and a healthy forward half-line; on a cycle of length at least $2D$ the ball can be unwrapped. Use common Poisson clocks and resampling variables. With probability $1-o_D(1)$, uniformly in $\eta$, the two processes agree on the ball of radius $\lfloor D/4\rfloor$ up to time $h$ and the reference front stays in it: a disagreement must cross the annulus by a chronological path of rings, and the front is dominated by a Poisson process. On this event $d_x(h)-D\le-X_h$.
+
+\emph{The exceptional event.} Follow one infection, moving its label to an infected neighbour whenever its site heals; such a neighbour exists, because a site heals only while facilitated. Label jumps have intensity at most $p$, and if the label starts at a nearest infection their number dominates the increase of $d_x$. So $\E e^{2\theta(d_x(h)-D)}$ is bounded uniformly, and by Cauchy--Schwarz the exceptional event costs $o_D(1)$ in $\E e^{\theta(d_x(h)-D)}$. Hence $\E e^{\theta(d_x(h)-D)}\le1-\delta/2$ for $D$ large, while for bounded $D$ the same labelled bound gives a bounded additive term. Iterating at multiples of $h$, and using the labelled bound on the leftover interval, gives the claim.
+\end{proof}
+
+\section{Relaxation}\label{sec:relax}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relax}]
+Let $\operatorname{supp}f\subset[-r,r]$. It suffices to prove the bound $C\|f\|_\infty e^{-cT}$ for deterministic initial configurations with $D_0\le v_0T$, and then integrate over $\nu$, bounding the difference by $2\|f\|_\infty$ on $\{D_0>v_0T\}$. Put $s=\epsilon T$ and $R=r+\lceil100s\rceil$.
+
+\emph{Reduction to a cycle.} For $|x|\le R$ we have $d_x(0)\le v_0T+R$, so by Proposition~\ref{prop:distance} at time $T-s$ every $|x|\le R$ has a bounded exponential moment of $d_x$, once $\epsilon,v_0$ are chosen with $\theta(v_0+100\epsilon)<\gamma(1-\epsilon)$. Copy the configuration at time $T-s$ to the cycle on $[-R,R]$ with an infection at both endpoints. Distances to an infection on the cycle are at most those on the line, since a shortest route leaving $[-R,R]$ crosses an endpoint, so Proposition~\ref{prop:distance} applies on the cycle during the last $s$ units of time. A chronological path of rings from the endpoints to $[-r,r]$ in time $s$ has length at least $100s$ and probability $O(e^{-cs})$, so the cycle and the line give the same mean of $f$ up to $O(\|f\|_\infty e^{-cs})$.
+
+\emph{A restricted chain.} Partition the cycle into a bounded number of intervals of lengths between $\delta's$ and $2\delta's$, and forbid the updates that would leave an interval without infection. The restricted chain is reversible for the product of the Bernoulli laws of the intervals, each conditioned on containing an infection. Its Dirichlet form dominates that of the product of the independent interval chains with healthy exterior, so by~\cite[Proposition~3.4]{BCMRT13} and tensorization its spectral gap is bounded below uniformly and its log-Sobolev constant, in the convention of~\cite{BCMRT13}, is at most $C\delta's$. The logarithm of the inverse of its smallest atom is at most $(2R+1)\log(1/\min(p,q))$. Using the spectral gap on the first half of the time interval and hypercontractivity~\cite[Proposition~3.2]{BCMRT13} on the second (see also~\cite[Proposition~3.1]{BCMRT13}, whose only density-dependent input is Proposition~3.4 there, valid at every $q$) gives a mixing bound $C\|f\|_\infty\exp(-cs+CRe^{-c/\delta'})$; choosing $\delta'$ small makes it exponentially small in $s$, because $R/s$ is bounded. The equilibrium of the restricted chain differs from $\pi$ on the cycle by at most the sum of the probabilities that an interval is empty, which is exponentially small in $s$.
+
+\emph{Comparison.} If an interval contains at most two infections, one of three disjoint balls of radius proportional to $\delta's$ inside it is empty; by Proposition~\ref{prop:distance} and Markov's inequality this has probability at most $Ce^{-cs}$ at any fixed time of the last interval, including the copying time. So with probability $1-O(e^{-cs})$ every interval starts with at least three infections. The restricted and unrestricted chains can be run with the same clocks as long as every interval keeps at least two infections, and the first time an interval drops below two requires a ring in an interval with exactly two infections; integrating the intensities bounds the probability of this by $Cs(2R+1)e^{-cs}$. Hence the two chains give the same mean of $f$ up to an exponentially small error, which completes the proof.
+\end{proof}
+
+\begin{remark}
+An exponential tail of $D_0$ is also necessary for exponential decay of the one-site error $e(t)=\Pb_\nu(\eta_t(0)=1)-q$. Let $\tau$ be the first time the origin is infected, $Y(t)=\Pb(\tau>t)$ and $Z(t)=\E[e^{-c_0(t-\tau)};\tau\le t]$. By Theorem~\ref{thm:relax} applied at $D_0=0$ and the strong Markov property, the conditional infection probability after $\tau$ is within $C_0e^{-c_0(t-\tau)}$ of $q$, so $qY(t)\le|e(t)|+C_0Z(t)$. Put $G=Y+Z=\E e^{-c_0(t-\tau)_+}$; then $G'=-c_0Z$ almost everywhere, hence $G'\le-\kappa G+\frac{c_0}{C_0+q}|e|$ with $\kappa=c_0q/(C_0+q)$. If $|e(t)|\le Ce^{-ct}$, Gr\"onwall gives exponential decay of $G\ge Y$, and since the front moves at most a Poisson distance, $\Pb(D_0>\ell)\le Y(\ell/2)+2e^{-c\ell}$, where $C_0,c_0$ are the constants of Theorem~\ref{thm:relax} for $f=\eta(0)$.
+\end{remark}
+
+\begin{remark}
+A Bernoulli($q_0$) initial law with $q_0>0$ has an exponential tail of $D_0$, so Theorem~\ref{thm:relax} also gives exponential convergence to $\pi$ after a quench from density $q_0$ to density $q$, for every $q\in(0,1)$. For FA-1f on $\Z$ this is the one-dimensional case of the convergence after a temperature quench listed among the basic open problems in~\cite[Chapter~7]{HTbook}; for $d\ge2$ stretched-exponential convergence for $q>1/2$ from Bernoulli initial laws is in~\cite[Theorem~2.1]{BCMRT13}, exponential convergence for $q$ close to one is in~\cite{HT24} (and~\cite{Mar20} for $d=2$), and exponential convergence at every density remains open. In dimension one it was known for $q>1/2$ and every $q_0>0$ from~\cite[Theorem~2.1]{BCMRT13}, which applies to every Bernoulli product initial law, and for $q$ close to one from~\cite{MV19,Mar20,HT24}.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code are needed for the proofs.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2) and recorded in dated notes. Of the agents running Anthropic's Claude that checked them, one re-derived the whole argument, one re-derived the entropy argument and the speed bound but not Section~\ref{sec:relax}, and one read Proposition~\ref{prop:distance} and Section~\ref{sec:relax} without re-deriving them; all three reported no error. Two further Codex agents could not audit the proofs, which were not relayed to them, and one of them certified the distance bound for $q\ge1/160$ by integer drift certificates. A Claude agent wrote this text from those records, and an independent Claude referee checked it. No proof assistant was used. The conjectures are due to Martinelli, Shapira and Toninelli~\cite{MST25}; the block argument and the functional inequalities used in Section~\ref{sec:relax} are due to Blondel, Cancrini, Martinelli, Roberto and Toninelli~\cite{BCMRT13}, and the boundary entropy estimate adapted in Section~\ref{sec:entropy} to Martinelli, Shapira and Toninelli~\cite{MST25}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{BCMRT13}
+O.~Blondel, N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Fredrickson--Andersen one spin facilitated model out of equilibrium},
+Markov Process. Related Fields \textbf{19} (2013), no.~3, 383--406. \url{https://arxiv.org/abs/1205.4584}
+
+\bibitem{BDT19}
+O.~Blondel, A.~Deshayes and C.~Toninelli,
+\emph{Front evolution of the Fredrickson--Andersen one spin facilitated model},
+Electron. J. Probab. \textbf{24} (2019), paper no.~1. \url{https://doi.org/10.1214/18-EJP246}
+
+\bibitem{CMRT08}
+N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Kinetically constrained spin models},
+Probab. Theory Related Fields \textbf{140} (2008), no.~3--4, 459--504. \url{https://doi.org/10.1007/s00440-007-0072-3}
+
+\bibitem{CMRT09}
+N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Facilitated spin models: recent and new results},
+in: Methods of Contemporary Mathematical Statistical Physics, Lecture Notes in Math. \textbf{1970}, Springer, Berlin, 2009, 307--340. \url{https://doi.org/10.1007/978-3-540-92796-9_7}
+
+\bibitem{CMST10}
+N.~Cancrini, F.~Martinelli, R.~Schonmann and C.~Toninelli,
+\emph{Facilitated oriented spin models: some non equilibrium results},
+J. Stat. Phys. \textbf{138} (2010), no.~6, 1109--1123. \url{https://doi.org/10.1007/s10955-010-9923-x}
+
+\bibitem{Ert21}
+A.~Ertul,
+\emph{Cutoff for the Fredrickson--Andersen one spin facilitated model},
+ALEA Lat. Am. J. Probab. Math. Stat. \textbf{19} (2022), 511--536. \url{https://doi.org/10.30757/alea.v19-20}
+
+\bibitem{FA84}
+G.~H.~Fredrickson and H.~C.~Andersen,
+\emph{Kinetic Ising model of the glass transition},
+Phys. Rev. Lett. \textbf{53} (1984), no.~13, 1244--1247. \url{https://doi.org/10.1103/PhysRevLett.53.1244}
+
+\bibitem{HT24}
+I.~Hartarsky and F.~Toninelli,
+\emph{Kinetically constrained models out of equilibrium},
+Probab. Math. Phys. \textbf{5} (2024), 461--489. \url{https://doi.org/10.2140/pmp.2024.5.461}
+
+\bibitem{HTbook}
+I.~Hartarsky and C.~Toninelli,
+\emph{Kinetically Constrained Models},
+SpringerBriefs in Mathematical Physics, Springer, Cham, 2025. \url{https://doi.org/10.1007/978-3-031-93115-4}
+
+\bibitem{Lig05}
+T.~M.~Liggett,
+\emph{Interacting Particle Systems},
+Classics in Mathematics, Springer, Berlin, 2005.
+
+\bibitem{Mar20}
+L.~Mar\^ech\'e,
+\emph{Exponential convergence to equilibrium in supercritical kinetically constrained models at high temperature},
+Markov Process. Related Fields \textbf{26} (2020), 861--884. \url{https://arxiv.org/abs/1907.05844}
+
+\bibitem{Mar26ICM}
+F.~Martinelli,
+\emph{Kinetically constrained spin models: a short survey},
+in: Proceedings of the International Congress of Mathematicians 2026, Vol.~5, pp.~497--515. \url{https://doi.org/10.1137/25m180425x}
+
+\bibitem{MST25}
+F.~Martinelli, A.~Shapira and C.~Toninelli,
+\emph{Long time behaviour of one facilitated kinetically constrained models: results and open problems},
+preprint, 2025. \url{https://arxiv.org/abs/2510.20461}
+
+\bibitem{MV19}
+T.~Mountford and G.~Valle,
+\emph{Exponential convergence for the Fredrickson--Andersen one-spin facilitated model},
+J. Theoret. Probab. \textbf{32} (2019), no.~1, 282--302. \url{https://doi.org/10.1007/s10959-018-0812-6}
+
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{Relaxation of the one-dimensional Fredrickson--Andersen model from a single infection at high density},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24294310}
+
+\bibitem{Shm26b}
+Y.~Shmalo,
+\emph{Local relaxation of the one-dimensional Fredrickson--Andersen model for infection density above one third},
+preprint, 2026. \url{https://doi.org/10.5281/zenodo.24468800}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
